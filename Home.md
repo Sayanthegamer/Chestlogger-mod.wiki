@@ -42,6 +42,6 @@ ChestLogger includes a built-in web interface:
 
 ## 📚 Wiki Sections
 
-* **Commands and Permissions** — Complete command syntax and permission node matrix.
-* **Rollback and Safety** — Non-destructive rollbacks, confirmation tokens, and double-chest recovery.
-* **REST API Reference** — Documentation for log querying and telemetry endpoints.
+* **[Commands and Permissions](https://github.com/Sayanthegamer/Chestlogger-mod/wiki/Commands-and-Permissions)** — Complete command syntax and permission node matrix.
+* **[Rollback and Safety](https://github.com/Sayanthegamer/Chestlogger-mod/wiki/Rollback-and-Safety)** — Non-destructive rollbacks, confirmation tokens, and double-chest recovery.
+* **[REST API Reference](https://github.com/Sayanthegamer/Chestlogger-mod/wiki/REST-API-Reference)** — Documentation for log querying and telemetry endpoints.
