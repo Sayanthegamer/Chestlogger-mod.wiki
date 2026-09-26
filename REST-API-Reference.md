@@ -4,9 +4,40 @@ ChestLogger includes an embedded, zero-dependency HTTP server running by default
 
 ---
 
+## ⚙️ Server Hosting & Network Configuration (Important!)
+
+By default, ChestLogger uses strict security defaults in `config/chestlogger_web.json`:
+1. **Disabled by default:** `"enabled": false`
+2. **Localhost binding only:** `"host": "127.0.0.1"`
+3. **Random 32-character secret token:** Auto-generated on first run.
+
+### ⚠️ How to Enable on a Remote Server / Host (Pterodactyl, VPS, Cloud)
+
+If your Minecraft server is hosted remotely (on a VPS, Pterodactyl panel, BisectHosting, PebbleHost, etc.), **`127.0.0.1` will block external browser access**. You must bind to `0.0.0.0` and use an allocated port:
+
+1. **Allocate a Dedicated Port:** In your server hosting panel (e.g., Pterodactyl Network tab) or VPS firewall (UFW/Security Groups), allocate an additional open port (e.g., `25580` or `8080`).
+2. **Edit `config/chestlogger_web.json`:**
+   ```json
+   {
+     "enabled": true,
+     "host": "0.0.0.0",
+     "port": 25580,
+     "secretToken": "your-secure-32-char-token-here",
+     "allowedOrigins": "*",
+     "maxConnections": 20
+   }
+   ```
+   * **`host: "0.0.0.0"`** tells the web server to listen on all network interfaces so external browsers can connect.
+   * **`port`** must match the dedicated secondary port allocated by your host.
+3. **Access the Dashboard:** Open your browser and navigate to:  
+   `http://<your-server-ip>:<your-allocated-port>/`  
+   Enter your `secretToken` when prompted to authenticate.
+
+---
+
 ## 🔒 Authentication & Rate Limiting
 
-If authentication is enabled in `config/chestlogger_web.json`, all `/api/v1/*` requests require an authentication token passed via either:
+All `/api/v1/*` requests require an authentication token passed via either:
 * **Header:** `X-ChestLogger-Auth: <token>`
 * **Bearer Authorization:** `Authorization: Bearer <token>`
 * **Query Parameter:** `?token=<token>`
@@ -61,7 +92,7 @@ If authentication is enabled in `config/chestlogger_web.json`, all `/api/v1/*` r
 * **Example Request:**
   ```bash
   curl -H "X-ChestLogger-Auth: my-secret-token" \
-       "http://localhost:8080/api/v1/query?x=120&y=64&z=-350&limit=10"
+       "http://your-server-ip:25580/api/v1/query?x=120&y=64&z=-350&limit=10"
   ```
 * **Response (JSON):**
   ```json
@@ -135,15 +166,15 @@ If authentication is enabled in `config/chestlogger_web.json`, all `/api/v1/*` r
   ```bash
   curl -H "X-ChestLogger-Auth: my-secret-token" \
        -o audit_dump.csv \
-       "http://localhost:8080/api/v1/export/csv?x=120&y=64&z=-350"
+       "http://your-server-ip:25580/api/v1/export/csv?x=120&y=64&z=-350"
   ```
 
 ---
 
 ## 🖥️ Built-In Web Dashboard
 
-When the web server is enabled, visiting `http://localhost:8080/` in any modern web browser opens the embedded Single Page Application (SPA):
-* **Live Incident Feed:** Real-time visual cards displaying ongoing thefts and raid velocity bursts.
+When visiting `http://your-server-ip:25580/` in any modern web browser:
+* **Live Incident Feed:** Real-time visual cards displaying ongoing thefts and raid bursts.
 * **Transaction Explorer:** Filterable search interface with coordinate selectors and player filters.
 * **Interactive DAG Journey Visualizer:** Visual SVG node graph rendering the lifecycle and transfers of items.
 * **Zero External CDN Dependencies:** All CSS, JavaScript, and SVG icons are bundled directly within mod resources.
